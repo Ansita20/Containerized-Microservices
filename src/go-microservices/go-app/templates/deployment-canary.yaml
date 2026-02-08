@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "go-app.fullname" . }}-canary
+spec:
+  replicas: 1   
+  selector:
+    matchLabels:
+      app: {{ include "go-app.name" . }}
+      version: canary
+  template:
+    metadata:
+      labels:
+        app: {{ include "go-app.name" . }}
+        version: canary
+    spec:
+      containers:
+        - name: go-app
+          image: "{{ .Values.image.repository }}:canary"
+          ports:
+            - containerPort: 8080
